@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css">
+<link rel="stylesheet" href="monitor.css"></head><body>
+<main>
+  <header><div><span class="eyebrow">ТЕЛЕМАТИКА · ОПЕРАТИВНЫЙ КОНТРОЛЬ</span><h2 id="client"></h2><p id="context"></p></div><span class="badge" id="status">Пауза</span></header>
+  <div class="toolbar"><button id="play" class="primary">▶ Запустить поток</button><button id="reset">С начала</button>
+    <label>Темп <select id="rate"><option value="1">1×</option><option value="5">5×</option><option value="30">30×</option><option value="120">120×</option></select></label>
+    <button id="bookmark" hidden>За 15 с до удара · демо</button>
+    <label class="switch"><input id="offline" type="checkbox">Отключить канал · демо</label><button id="skip">+20 с</button>
+  </div>
+  <div class="time"><b id="clock"></b><span id="phase"></span></div>
+  <label class="seek-label">Момент записи <input id="seek" type="range" min="0" value="0" step="1" aria-label="Момент записи"></label>
+  <section class="metrics"><article><small id="speed-label">Скорость</small><strong id="speed">—</strong><small>км/ч</small></article>
+    <article><small>Координаты последнего пакета</small><strong class="coords" id="position">—</strong><small id="packet-time"></small></article>
+    <article><small>Вертикальное ускорение</small><strong id="impact">—</strong><small>g</small></article>
+    <article><small>Доставка пакетов</small><strong id="quality">—</strong><small id="age"></small></article></section>
+  <div id="notice" role="status"></div>
+  <div class="workspace"><section><div id="map" aria-label="Текущая позиция автомобиля"></div><p class="footnote" id="map-caption">На карте только принятые точки. Пропуски не соединяются.</p></section>
+    <aside><div class="aside-title"><h3>Лента сигналов</h3><span id="count">0</span></div><div id="timeline" aria-live="polite"></div></aside></div>
+  <p class="footnote">Источник — архив CSV, пакеты с частотой 1 Гц. Демо-время: МСК. Пауза останавливает часы эмулятора. При перемотке приём начинается заново с выбранного фрагмента записи.</p>
+</main>
+<script src="receiver.js"></script><script src="monitor.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js" onload="window.initTrackerMap()" onerror="window.trackerMapUnavailable()"></script>
+</body></html>

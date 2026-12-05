@@ -1,0 +1,3 @@
+[server]
+# Match the uploader's displayed limit to the FNOL photo validator.
+maxUploadSize = 10

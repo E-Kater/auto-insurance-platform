@@ -1,0 +1,8 @@
+tracker_id,policy_id,client_id,model,serial_number,status
+TRK-0001,P001,C001,Navixy S-Track,SN-MSK-2027-001,Активен
+TRK-0002,P002,C002,Navixy S-Track,SN-MSK-2028-002,Активен
+TRK-0003,P003,C003,Navixy S-Track,SN-MSK-2029-003,Активен
+TRK-0004,P004,C004,Navixy S-Track,SN-MSK-2030-004,Активен
+TRK-0005,P005,C005,Navixy S-Track,SN-MSK-2031-005,Активен
+TRK-0006,P006,C006,Navixy S-Track,SN-MSK-2032-006,Активен
+TRK-0007,P007,C007,Navixy S-Track,SN-MSK-2033-007,Активен

@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {"id": "SPEEDING", "field": "speed_kmh", "operator": ">", "threshold": 120, "min_duration_sec": 10, "severity": "medium"},
+    {"id": "HARD_BRAKING", "field": "accel_x", "operator": "<", "threshold": -0.4, "min_duration_sec": 0, "severity": "medium"},
+    {"id": "HARD_ACCEL", "field": "accel_x", "operator": ">", "threshold": 0.35, "min_duration_sec": 0, "severity": "low"},
+    {"id": "SHARP_TURN", "field": "gyro_z", "operator": ">", "threshold": 0.3, "min_duration_sec": 0, "severity": "low"},
+    {"id": "NIGHT_DRIVING", "field": "timestamp", "operator": "time_window", "threshold": "23:00-06:00", "min_duration_sec": 0, "severity": "low"},
+    {"id": "CRASH", "field": "accel_z", "operator": ">", "threshold": 3.0, "min_duration_sec": 0, "severity": "high"}
+  ],
+  "presets": {
+    "Аккуратный": {"SPEEDING": 110, "HARD_BRAKING": -0.3},
+    "Таксист": {"SPEEDING": 100, "HARD_BRAKING": -0.25, "NIGHT_DRIVING": true},
+    "Динамичный": {"SPEEDING": 130, "HARD_BRAKING": -0.5, "HARD_ACCEL": 0.45, "SHARP_TURN": 0.4},
+    "Новичок": {"SPEEDING": 100, "HARD_BRAKING": -0.3, "HARD_ACCEL": 0.25, "SHARP_TURN": 0.2}
+  }
+}

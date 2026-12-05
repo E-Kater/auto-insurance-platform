@@ -1,0 +1,9 @@
+client_id,name,age,product,vehicle,year,city,driving_experience_years
+C001,Иванов Алексей,34,premier,Toyota Camry,2022,Москва,12
+C002,Петрова Мария,29,base,Kia Rio,2019,Москва,5
+C003,Сидоров Дмитрий,41,premier,BMW X5,2023,Москва,18
+C004,Кузнецова Анна,23,base,Lada Vesta,2021,Москва,2
+C005,Смирнов Павел,37,base,Hyundai Solaris,2020,Москва,9
+C006,Волкова Елена,31,premier,Skoda Octavia,2022,Москва,10
+C007,Орлов Максим,45,base,Renault Duster,2021,Москва,22
+

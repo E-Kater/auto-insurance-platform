@@ -1,0 +1,359 @@
+{
+  "source": {
+    "provider": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright",
+    "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "osm_base_timestamp": "2026-12-04T20:22:21Z"
+  },
+  "trips": [
+    {
+      "trip_id": "T001",
+      "client_id": "C001",
+      "route_name": "Тверская",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0057,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.067,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0057,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T002",
+      "client_id": "C001",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.1454,
+      "before": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T003",
+      "client_id": "C001",
+      "route_name": "Кутузовский",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.074,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T004",
+      "client_id": "C002",
+      "route_name": "Ленинградский",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0062,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.0751,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0062,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T005",
+      "client_id": "C002",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.2845,
+      "before": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T006",
+      "client_id": "C002",
+      "route_name": "Кутузовский",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.2781,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T007",
+      "client_id": "C003",
+      "route_name": "МКАД",
+      "after": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0059,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.5389,
+      "before": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0059,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T008",
+      "client_id": "C003",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0058,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 2.7171,
+      "before": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0058,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T009",
+      "client_id": "C003",
+      "route_name": "МКАД",
+      "after": {
+        "samples": 4201,
+        "max_distance_to_route_m": 0.0063,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.4881,
+      "before": {
+        "samples": 4201,
+        "max_distance_to_route_m": 0.0063,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T010",
+      "client_id": "C004",
+      "route_name": "Ленинградский",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.2018,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T011",
+      "client_id": "C004",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0059,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.1585,
+      "before": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.0059,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T012",
+      "client_id": "C004",
+      "route_name": "Тверская",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0059,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.0866,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0059,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T013",
+      "client_id": "C005",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 181,
+        "max_distance_to_route_m": 0.0051,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.0554,
+      "before": {
+        "samples": 181,
+        "max_distance_to_route_m": 0.0051,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T014",
+      "client_id": "C005",
+      "route_name": "Кутузовский",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.1005,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T015",
+      "client_id": "C005",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0057,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.854,
+      "before": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0057,
+        "samples_more_than_30m_from_route": 0
+      }
+    },
+    {
+      "trip_id": "T016",
+      "client_id": "C006",
+      "route_name": "Набережные и мосты",
+      "after": {
+        "samples": 961,
+        "max_distance_to_route_m": 0.0061,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 2.845
+    },
+    {
+      "trip_id": "T017",
+      "client_id": "C006",
+      "route_name": "Кутузовский",
+      "after": {
+        "samples": 481,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.162
+    },
+    {
+      "trip_id": "T018",
+      "client_id": "C006",
+      "route_name": "Тверская",
+      "after": {
+        "samples": 601,
+        "max_distance_to_route_m": 0.0058,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.1066
+    },
+    {
+      "trip_id": "T019",
+      "client_id": "C007",
+      "route_name": "Бульвары и Яуза",
+      "after": {
+        "samples": 1141,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 1.6081
+    },
+    {
+      "trip_id": "T020",
+      "client_id": "C007",
+      "route_name": "Ленинградский",
+      "after": {
+        "samples": 481,
+        "max_distance_to_route_m": 0.0058,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.2199
+    },
+    {
+      "trip_id": "T021",
+      "client_id": "C007",
+      "route_name": "Садовое кольцо",
+      "after": {
+        "samples": 721,
+        "max_distance_to_route_m": 0.006,
+        "samples_more_than_30m_from_route": 0
+      },
+      "max_midpoint_deviation_m": 0.2207
+    }
+  ],
+  "checks": {
+    "osm_topology_and_oneway": true,
+    "one_hz": true,
+    "speed_distance": true,
+    "events_match_sensors": true,
+    "crashes_match_scenarios_and_stationary_after": true,
+    "reproducible": true
+  },
+  "before_telemetry_sha256": "38b825ab8f201a5b764bd8976fade69e06926577be1bcde5227bfa8091c3e667",
+  "telemetry_sha256": "a3a9addb5a74426269bbc021bef82107337a66ff335240b167667dc9b76bd9a0",
+  "event_counts": {
+    "SPEEDING": 62,
+    "HARD_BRAKING": 59,
+    "HARD_ACCEL": 42,
+    "SHARP_TURN": 32,
+    "CRASH": 3,
+    "NIGHT_DRIVING": 2
+  },
+  "crashes": [
+    {
+      "trip_id": "T013",
+      "timestamp": "2026-12-02 07:41:00",
+      "lat": 55.7689038,
+      "lon": 37.5952796,
+      "impact_g": 4.0
+    },
+    {
+      "trip_id": "T016",
+      "timestamp": "2026-12-03 20:27:00",
+      "lat": 55.7410544,
+      "lon": 37.5849602,
+      "impact_g": 4.6
+    },
+    {
+      "trip_id": "T019",
+      "timestamp": "2026-12-02 23:25:00",
+      "lat": 55.7602416,
+      "lon": 37.6845225,
+      "impact_g": 5.2
+    }
+  ]
+}
