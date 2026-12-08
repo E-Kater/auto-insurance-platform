@@ -23,6 +23,8 @@ from monitor_views import render_monitor
 from usage_views import render_usage_tab, render_insurer_usage_tab
 from portfolio_map import render_portfolio_map
 from telemetry_views import render_tracker_health
+from presentation import (AMBER, NAVY, TEAL, apply_presentation, render_brand,
+                          render_footer, render_header, style_map)
 from usage_tariff import (BASE_RATE_PER_MINUTE_RUB, HOURLY_RATE_RUB, NIGHT_FACTOR,
                           telemetry_quality, _trip_minutes)
 
@@ -103,6 +105,7 @@ def render_sidebar(data: dict[str, pd.DataFrame]) -> pd.Series:
         st.warning("Список клиентов пуст.")
         st.stop()
     with st.sidebar:
+        render_brand()
         st.subheader("Клиент и поездка")
         client_id = st.selectbox(
             "Клиент", clients.index.tolist(), key="client_id",
@@ -151,6 +154,7 @@ def render_sidebar(data: dict[str, pd.DataFrame]) -> pd.Series:
         st.divider()
         st.subheader("Карточка клиента")
         render_client_card(client, None if policy.empty else policy.iloc[0])
+        st.caption("Демонстрационные данные · МСК\n\nВыбранный клиент общий для всех разделов.")
     return trip
 
 
@@ -197,9 +201,10 @@ def build_map(telemetry: pd.DataFrame, events: pd.DataFrame, thresholds=None) ->
         telemetry = telemetry.iloc[np.unique(positions)]
     center = telemetry[["lat", "lon"]].mean().tolist()
     route_map = folium.Map(location=center, zoom_start=12, control_scale=True)
+    style_map(route_map)
     route_layer = folium.FeatureGroup(name="Маршрут").add_to(route_map)
     folium.PolyLine(
-        telemetry[["lat", "lon"]].to_numpy().tolist(), color="blue", weight=4,
+        telemetry[["lat", "lon"]].to_numpy().tolist(), color=TEAL, weight=4,
     ).add_to(route_layer)
     event_layer = folium.FeatureGroup(name="События").add_to(route_map)
     # A red crash must remain visible over coincident braking markers.
@@ -261,12 +266,14 @@ def render_charts(telemetry: pd.DataFrame, events: pd.DataFrame) -> None:
             samples = samples.resample(f"{max(1, int(len(samples) / 2500))}s").agg({
                 "speed_kmh": "max", "accel_z": "max", "accel_x": "min", "accel_y": "max", "gyro_z": "max"
             }).dropna(how="all")
-        st.line_chart(samples[["speed_kmh"]], height=210)
+        st.line_chart(samples[["speed_kmh"]], height=210, color=TEAL,
+                      x_label="Время", y_label="км/ч")
     else:
         st.caption("Нет данных для графика скорости.")
     st.subheader("Вертикальное ускорение, g")
     if not telemetry.empty:
-        st.line_chart(samples[["accel_z"]], height=210)
+        st.line_chart(samples[["accel_z"]], height=210, color=AMBER,
+                      x_label="Время", y_label="g")
     else:
         st.caption("Нет данных для графика ускорения.")
     count, speed, impact = st.columns(3)
@@ -278,10 +285,10 @@ def render_charts(telemetry: pd.DataFrame, events: pd.DataFrame) -> None:
             samples = telemetry.set_index("timestamp")
             st.markdown("**Продольное и поперечное ускорение, g**")
             st.line_chart(samples[["accel_x", "accel_y"]], height=230,
-                          color=["#2563eb", "#e879f9"])
+                          color=[TEAL, NAVY])
             st.caption("Продольная ось показывает разгон и торможение; поперечная — боковую нагрузку в поворотах.")
             st.markdown("**Угловая скорость поворота, рад/с**")
-            st.line_chart(samples[["gyro_z"]], height=190, color="#7c3aed")
+            st.line_chart(samples[["gyro_z"]], height=190, color="#7970aa")
             st.caption("Резкие пики помогают разбирать манёвры. Оценивать их следует вместе со скоростью, маршрутом и дорожной обстановкой.")
 
 
@@ -317,13 +324,14 @@ def render_trip_summary(trip: pd.Series, telemetry: pd.DataFrame, events: pd.Dat
     minute_cost = BASE_RATE_PER_MINUTE_RUB * (day_minutes + night_minutes * NIGHT_FACTOR)
     hours = max(1, int(ceil(elapsed / 60))) if elapsed else 0
     hourly_cost = hours * HOURLY_RATE_RUB * (NIGHT_FACTOR if trip.start_time.hour >= 23 or trip.start_time.hour < 6 else 1)
-    columns = st.columns(6)
-    columns[0].metric("Маршрут", f"{distance:.1f} км")
-    columns[1].metric("В движении", f"{moving:.1f} мин", f"из {elapsed:.0f} мин поездки")
-    columns[2].metric("Средняя скорость", f"{average:.1f} км/ч")
-    columns[3].metric("Максимум", f"{samples.speed_kmh.max():.1f} км/ч")
-    columns[4].metric("События", len(events))
-    columns[5].metric("Пакеты", f"{quality['coverage_pct']:.1f}%", quality["quality"])
+    with st.container(key="trip_kpis"):
+        columns = st.columns(6)
+        columns[0].metric("Маршрут", f"{distance:.1f} км")
+        columns[1].metric("В движении", f"{moving:.1f} мин", f"из {elapsed:.0f} мин поездки")
+        columns[2].metric("Средняя скорость", f"{average:.1f} км/ч")
+        columns[3].metric("Максимум", f"{samples.speed_kmh.max():.1f} км/ч")
+        columns[4].metric("События", len(events))
+        columns[5].metric("Пакеты", f"{quality['coverage_pct']:.1f}%", quality["quality"])
     with st.expander("Предварительная стоимость поездки по модели использования"):
         st.write("Только переменная часть без платы за доступность и коэффициента риска. Это оценка для сравнения, действующий полис не меняется.")
         left, right = st.columns(2)
@@ -334,11 +342,12 @@ def render_trip_summary(trip: pd.Series, telemetry: pd.DataFrame, events: pd.Dat
 
 def main() -> None:
     """Compose shared trip selection and tabs without modifying source CSVs."""
-    st.set_page_config(page_title="Телематика для страхования — демо", page_icon="🚘", layout="wide")
-    st.title("Телематика для страхования — демо")
+    st.set_page_config(page_title="Телематика · Страховая платформа",
+                       page_icon=":material/shield:", layout="wide")
     # A globally installed Streamlit can bypass .venv even after dependencies
     # were updated. Stop before cached reads or the incompatible map callback.
     if tuple(int(part) for part in st.__version__.split(".")[:2]) < (1, 41):
+        st.title("Телематика для страхования — демо")
         st.error("Нужен Streamlit 1.41 или новее. Запустите приложение из окружения проекта:")
         st.code(
             ".venv/bin/python -m pip install -r requirements.txt\n"
@@ -346,12 +355,13 @@ def main() -> None:
             language="bash",
         )
         st.stop()
+    apply_presentation()
     data = load_data()
     trip = render_sidebar(data)
     trip_id = trip["trip_id"]
     telemetry = data["telemetry"].loc[data["telemetry"]["trip_id"].eq(trip_id)].sort_values("timestamp")
     events = data["events"].loc[data["events"]["trip_id"].eq(trip_id)].sort_values("timestamp")
-    st.caption(format_trip(trip))
+    render_header(data, trip)
     trips_tab, rules_tab, portfolio_tab, scoring_tab, monitor_tab, usage_tab, insurer_usage_tab, tracker_tab = st.tabs(
         ["Поездки", "Конструктор правил", "Портфель", "Скоринг", "Оперативный мониторинг", "Тариф клиента", "Экономика тарифа", "Трекеры телеметрии"])
     with trips_tab:
@@ -405,6 +415,7 @@ def main() -> None:
             st.warning(f"Не удалось рассчитать экономику тарифа: {error}")
     with tracker_tab:
         render_tracker_health(data)
+    render_footer()
 
 
 if __name__ == "__main__":

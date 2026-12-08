@@ -1,3 +1,11 @@
 [server]
 # Match the uploader's displayed limit to the FNOL photo validator.
 maxUploadSize = 10
+
+[theme]
+base = "light"
+primaryColor = "#167d8d"
+backgroundColor = "#f4f6f9"
+secondaryBackgroundColor = "#eaf0f5"
+textColor = "#182c43"
+font = "sans serif"

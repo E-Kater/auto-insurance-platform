@@ -67,7 +67,7 @@ class WorkflowStore:
 
     def save(self, kind, record_id, payload, action, actor="Демо-оператор", expected_version=None):
         """Save once, atomically with audit; identical retries create no duplicates."""
-        if kind not in ("claim", "photo", "contact", "tracker", "billing_dispute"):
+        if kind not in ("claim", "photo", "contact", "tracker", "billing_dispute", "tariff"):
             raise ValueError("Неизвестный тип записи")
         encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, allow_nan=False)
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")

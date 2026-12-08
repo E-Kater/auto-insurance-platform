@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from workflow_store import WorkflowStore
+from renewal_agent import latest_client_policy
+from tariff_views import render_tariff_change
 from usage_tariff import (BASE_RATE_PER_MINUTE_RUB, MONTHLY_ACCESS_RUB, NIGHT_FACTOR,
                           HOURLY_ACCESS_RUB, HOURLY_RATE_RUB,
                           calculate_usage, portfolio_opportunity, portfolio_loss_ratio_scenario,
@@ -42,7 +44,7 @@ def render_usage_tab(data, scores):
     recommended_total = item.hourly_total_rub if item.recommended_usage_plan == "почасовой" else item.total_rub
     recommended_month = item.hourly_monthly_equivalent_rub if item.recommended_usage_plan == "почасовой" else item.monthly_equivalent_rub
     cols[1].metric(f"Рекомендация: {item.recommended_usage_plan}", rubles(recommended_total), f"за {days} дн.")
-    cols[2].metric("Годовой тариф · месяц", rubles(annual_month), "премия / 12")
+    cols[2].metric("Годовой тариф · 30 дней", rubles(annual_month), "премия × 30 / 365")
     delta = recommended_month - annual_month
     cols[3].metric("По рекомендации · месяц", rubles(recommended_month), f"{rubles(abs(delta))} {'ниже' if delta < 0 else 'выше'} годового")
 
@@ -53,7 +55,7 @@ def render_usage_tab(data, scores):
         {"Вариант": "Почасовой", "За период, ₽": item.hourly_total_rub, "Месячный сценарий, ₽": item.hourly_monthly_equivalent_rub,
          "Расчёт": f"{int(item.billable_hours)} ч × ставка + доступность"},
         {"Вариант": "Годовой", "За период, ₽": item.annual_prorated_rub, "Месячный сценарий, ₽": annual_month,
-         "Расчёт": "Текущая премия / 12"},
+         "Расчёт": "Годовая премия × дни периода / 365"},
     ])
     plans["За период, ₽"] = plans["За период, ₽"].round(2)
     plans["Месячный сценарий, ₽"] = plans["Месячный сценарий, ₽"].round(2)
@@ -61,7 +63,7 @@ def render_usage_tab(data, scores):
     st.info(f"По {item.trips} поездкам за {days} дней: типичная поездка — {item.typical_trip_minutes:.0f} минут, частота по выборке — {item.monthly_trip_frequency:.1f} поездок в месяц. По текущим ставкам рекомендуем **{item.recommended_usage_plan}**. Это сравнение стоимости, клиент выбирает сам.")
 
     st.subheader("Смоделировать свой месяц")
-    st.caption("Измените предположения о будущих поездках. Модель сравнит обе схемы на одинаковом сценарии.")
+    st.caption("Измените предположения о будущих поездках за 30 дней. Модель сравнит обе схемы на одинаковом сценарии.")
     a, b, c = st.columns(3)
     trips_input = a.number_input("Поездок в месяц", min_value=0, max_value=200, value=min(200, int(round(item.monthly_trip_frequency))), step=1, key=f"usage_trips_{cid}")
     duration_input = b.number_input("Средняя длительность, мин", min_value=1, max_value=1440, value=max(1, min(1440, int(round(item.typical_trip_minutes)))), step=5, key=f"usage_duration_{cid}")
@@ -71,7 +73,12 @@ def render_usage_tab(data, scores):
     p1.metric("Помесячно по минутам", rubles(scenario["minute_total"]))
     p2.metric("Помесячно по часам", rubles(scenario["hourly_total"]))
     p3.metric("Подходит по сценарию", scenario["recommended"])
-    st.caption(f"Почасовой расчёт округляет каждую поездку вверх: {scenario['billable_hours']} оплачиваемых часов. При одинаковой ночной и риск-надбавке почасовая ставка выгоднее поминутной для поездки короче {scenario['hourly_break_even_minutes']:.1f} минут до учёта разницы платы за доступность.")
+    st.caption(f"Почасовой расчёт округляет каждую поездку вверх: {scenario['billable_hours']} оплачиваемых часов. Для поездки до 60 минут переменная часть почасового тарифа дешевле поминутной после {scenario['hourly_break_even_minutes']:.1f} минуты при одинаковых надбавках; итог также зависит от платы за доступность.")
+
+    client = data["clients"].loc[data["clients"].client_id.eq(cid)].iloc[0]
+    policy = latest_client_policy(data["policies"], cid)
+    if policy is not None:
+        render_tariff_change(client, policy, {**scenario, "risk": float(item.risk)}, store)
 
     st.markdown("#### Защита от неожиданного счёта")
     cap = st.slider("Месячный предел оплаты, ₽", min_value=1000, max_value=20000,
@@ -87,7 +94,7 @@ def render_usage_tab(data, scores):
 
     with st.container(border=True):
         st.markdown("### Для клиента")
-        st.write("Почасовой тариф подходит для коротких поездок, поминутный — для длинных. История помогает выбрать выгодный вариант; подключение остаётся решением клиента.")
+        st.write("Сравнение учитывает длительность и число поездок, округление часов и фиксированную плату. Выберите подходящий способ оплаты в блоке «Сменить тариф» выше.")
         st.metric("Месячный сценарий по рекомендации", rubles(recommended_month),
                   f"{rubles(annual_month)} по годовому тарифу")
         st.caption("Простая экстраполяция 4 дней истории на 30 дней, только для иллюстрации; сезонность и будущие поездки не учтены.")

@@ -3,6 +3,8 @@
 import pandas as pd
 import streamlit as st
 
+from presentation import TEAL
+
 from event_descriptions import EVENT_NAMES
 from driver_profile import classify_driver
 from scoring import (FACTOR_NAMES, PRODUCTS, SERVICES, WEIGHTS, build_feature_table, explain,
@@ -35,7 +37,9 @@ def render_portfolio(data, scores):
     st.subheader("Портфель клиентов")
     st.caption("Риск рассчитан по эталонным событиям всех поездок. Фильтр не меняет шкалу риска.")
     products = sorted(data["clients"]["product"].unique().tolist())
-    selected = st.multiselect("Продукты в портфеле", products, default=products, key="portfolio_products")
+    product_filter, client_search = st.columns(2)
+    selected = product_filter.multiselect("Продукты в портфеле", products, default=products, key="portfolio_products")
+    search = client_search.text_input("Найти клиента", placeholder="ID или имя", key="portfolio_search")
     filtered = scores.loc[scores["product"].isin(selected)].copy()
     policies = latest_policies(data["policies"])
     joined = filtered.merge(policies[["client_id", "premium_rub"]], on="client_id", how="left", validate="one_to_one")
@@ -56,7 +60,6 @@ def render_portfolio(data, scores):
     display = joined[["client_id", "name", "product", "premium_rub", "risk", "discount_pct", "loading_pct",
                       "top_factor", "recommended_product", "transition_potential", "transition_option",
                       "transition_timing"]].sort_values("risk", ascending=False, kind="stable")
-    search = st.text_input("Найти клиента", placeholder="ID или имя", key="portfolio_search")
     if search.strip():
         query = search.strip().casefold()
         display = display.loc[display.client_id.str.casefold().str.contains(query, regex=False)
@@ -64,14 +67,15 @@ def render_portfolio(data, scores):
     page_size = 100
     page_count = max(1, (len(display) + page_size - 1) // page_size)
     st.session_state["portfolio_page"] = min(max(1, int(st.session_state.get("portfolio_page", 1))), page_count)
-    page = st.number_input("Страница портфеля", min_value=1, max_value=page_count, value=1,
-                           step=1, key="portfolio_page")
-    st.caption(f"Показаны строки {(int(page)-1)*page_size+1}–{min(len(display), int(page)*page_size)} из {len(display)} найденных клиентов; сортировка по риску.")
+    page = (st.number_input("Страница портфеля", min_value=1, max_value=page_count,
+                            step=1, key="portfolio_page") if page_count > 1 else 1)
+    first_row = (int(page) - 1) * page_size + 1 if len(display) else 0
+    st.caption(f"Показаны строки {first_row}–{min(len(display), int(page)*page_size)} из {len(display)} найденных клиентов; сортировка по риску.")
     display = display.iloc[(int(page)-1)*page_size:int(page)*page_size].copy()
     display["transition_potential"] = display.transition_potential.map({True: "✓", False: "—"})
     style = display.style.apply(
-        lambda row: ["background-color: " + ("#e8f5ec" if row.risk < 30 else "#fff4d6" if row.risk <= 60 else "#fde9e8")
-                     + "; color: #17212f"] * len(row), axis=1,
+        lambda row: ["background-color: " + ("#edf6f1" if row.risk < 30 else "#fcf5e8" if row.risk <= 60 else "#fbefef")
+                     + "; color: #182c43"] * len(row), axis=1,
     ).format({"premium_rub": "{:,.0f}", "risk": "{:.1f}", "discount_pct": "{:.1f}%", "loading_pct": "{:.1f}%"}, na_rep="—")
     st.dataframe(style, hide_index=True, use_container_width=True, column_order=[
         "client_id", "name", "product", "risk", "transition_potential", "transition_option",
@@ -137,12 +141,12 @@ def render_scoring(data, features):
         st.metric("Риск, 0–100", f"{risk:.1f}")
         st.caption(level)
     adjustment = result["discount_pct"] + result["loading_pct"]
-    with middle, st.container(border=True):
+    with middle, st.container(border=True, key="score_adjustment"):
         amount = float(policy.premium_rub) * adjustment / 100 if policy is not None else None
         st.metric("Скидка к тарифу" if adjustment < 0 else "Надбавка к тарифу" if adjustment > 0 else "Изменение тарифа",
                   rubles(amount) if amount is not None else "—")
         st.caption(f"{adjustment:+.1f}% от текущей премии")
-    with right, st.container(border=True):
+    with right, st.container(border=True, key="score_premium"):
         st.metric("Премия после оценки", rubles(float(policy.premium_rub) * (1 + adjustment / 100)) if policy is not None else "—")
         st.caption("Тот же пакет, без платных допуслуг")
     if policy is None:
@@ -154,7 +158,7 @@ def render_scoring(data, features):
         st.subheader("Из чего складывается риск")
         contributions = pd.DataFrame({"Признак": [FACTOR_NAMES[key] for key in result["contributions"]],
                                       "Пункты риска": list(result["contributions"].values())}).set_index("Признак")
-        st.bar_chart(contributions, y="Пункты риска", color="#2563eb", height=300)
+        st.bar_chart(contributions, y="Пункты риска", horizontal=True, color=TEAL, height=300)
         st.info(explain(feature, result["contributions"]))
     with summary:
         st.subheader("События клиента")

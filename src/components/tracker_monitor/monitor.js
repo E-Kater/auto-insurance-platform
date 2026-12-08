@@ -72,7 +72,7 @@ function updateMap() {
     const p=packets[lineCursor], point=[p.lat,p.lon];
     if (!lastMapped || p.t-lastMapped.t>1.01) {
       segment=[point]; segments.push(segment);
-      currentLine=L.polyline(segment,{color:'#1761c5',weight:4}).addTo(lines);
+      currentLine=L.polyline(segment,{color:'#167d8d',weight:4}).addTo(lines);
     } else {segment.push(point);currentLine.addLatLng(point);}
     lastMapped=p;
   }

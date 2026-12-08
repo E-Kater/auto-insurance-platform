@@ -66,6 +66,52 @@ class MonitorViewTests(unittest.TestCase):
         self.assertEqual(len(store.history("tracker", record_id)), 1)
 
 
+class TariffChangeViewTests(unittest.TestCase):
+    def test_customer_changes_plan_reloads_and_other_customer_stays_annual(self):
+        from workflow_store import WorkflowStore
+        app = open_app()
+        app.number_input(key="usage_trips_C001").set_value(10)
+        app.number_input(key="usage_duration_C001").set_value(20)
+        app.slider(key="usage_night_C001").set_value(0)
+        app.selectbox(key="tariff_target_C001_P001").set_value("minute").run()
+        tab = app.tabs[5]
+        metrics = {metric.label: metric.value for metric in tab.metric}
+        self.assertEqual(metrics["Текущий · 30 дней"], "3 945,21 ₽")
+        self.assertEqual(metrics["Новый · 30 дней"], "573,00 ₽")
+        self.assertEqual(metrics["Экономия за 30 дней"], "3 372,21 ₽")
+        app.button(key="tariff_apply_C001_P001").click().run()
+        self.assertFalse(app.exception)
+        store = WorkflowStore(app.session_state["workflow_store_path"])
+        self.assertEqual(store.get("tariff", "C001:P001")["payload"]["plan"], "minute")
+        app.selectbox(key="tariff_target_C001_P001").set_value("hourly").run()
+        self.assertEqual(next(metric.value for metric in app.tabs[5].metric if metric.label == "Доплата за 30 дней"), "17,00 ₽")
+        app.button(key="tariff_apply_C001_P001").click().run()
+        self.assertEqual(len(store.history("tariff", "C001:P001")), 2)
+        fresh = AppTest.from_file(str(APP_PATH), default_timeout=20)
+        fresh.session_state["workflow_store_path"] = store.path
+        fresh.run()
+        self.assertFalse(fresh.exception)
+        self.assertTrue(any("Ваш тариф в демо: **Почасовой**" in item.value for item in fresh.tabs[5].markdown))
+        fresh.sidebar.selectbox[0].set_value("C002").run()
+        self.assertTrue(any("Ваш тариф в демо: **Годовой**" in item.value for item in fresh.tabs[5].markdown))
+
+    def test_concurrent_change_requires_a_fresh_comparison(self):
+        from tariff_change import change_plan
+        from usage_tariff import price_month_scenario
+        from workflow_store import WorkflowStore
+        app = open_app()
+        app.selectbox(key="tariff_target_C001_P001").set_value("minute").run()
+        store = WorkflowStore(app.session_state["workflow_store_path"])
+        change_plan(store, {"client_id": "C001"},
+                    {"client_id": "C001", "policy_id": "P001", "premium_rub": 48000},
+                    price_month_scenario(10, 20, 0), "hourly", expected_version=0)
+        app.button(key="tariff_apply_C001_P001").click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("другом окне" in item.value for item in app.tabs[5].error))
+        self.assertEqual(store.get("tariff", "C001:P001")["payload"]["plan"], "hourly")
+        self.assertEqual(len(store.history("tariff", "C001:P001")), 1)
+
+
 class TripViewerTests(unittest.TestCase):
     def setUp(self):
         st.cache_data.clear()
@@ -176,7 +222,7 @@ class TripViewerTests(unittest.TestCase):
             layers = [child for child in result._children.values() if isinstance(child, folium.FeatureGroup)]
             route, markers = layers
             line = next(iter(route._children.values()))
-            self.assertEqual(line.options["color"], "blue")
+            self.assertEqual(line.options["color"], "#167d8d")
             self.assertEqual(line.options["weight"], 4)
             self.assertEqual(len(markers._children), len(trip_events))
             ordered = trip_events.assign(crash=trip_events.event_type.eq("CRASH")).sort_values("crash")

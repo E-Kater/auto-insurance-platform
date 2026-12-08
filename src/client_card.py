@@ -8,36 +8,32 @@ import streamlit as st
 
 CARD_STYLE = """
 <style>
-.insurance-client-card {border:1px solid rgba(100,116,139,.22);border-radius:18px;
- background:var(--background-color,#fff);color:var(--text-color,#17243c);
- padding:18px 16px;box-shadow:0 6px 20px rgba(15,23,42,.045);font-size:14px;line-height:1.45}
+.insurance-client-card {border:1px solid #dfe6ee;border-radius:12px;
+ background:#fff;color:#182c43;
+ padding:18px 16px;box-shadow:0 2px 6px rgba(15,23,42,.025);font-size:13px;line-height:1.45}
 .insurance-client-card * {box-sizing:border-box}
 .insurance-client-card .profile-head {display:flex;align-items:center;gap:11px;margin-bottom:12px}
 .insurance-client-card .profile-avatar {width:42px;height:42px;flex-shrink:0;border-radius:13px;
- display:grid;place-items:center;background:#17365d;color:#fff;font-size:16px;font-weight:700;letter-spacing:.04em}
-.insurance-client-card .profile-name {font-size:18px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+ display:grid;place-items:center;background:#eaf3f3;color:#167d8d;font-size:15px;font-weight:700;letter-spacing:.04em}
+.insurance-client-card .profile-name {font-size:16px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
 .insurance-client-card .profile-meta {font-size:12px;opacity:.65;margin-top:4px}
-.insurance-client-card .profile-product {display:inline-block;background:rgba(37,99,235,.10);color:#2563eb;
- border:1px solid rgba(37,99,235,.16);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:650;margin-bottom:15px}
+.insurance-client-card .profile-product {display:inline-block;background:#eef3f8;color:#375a7a;
+ border:1px solid #dce5ef;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:650;letter-spacing:.035em;margin-bottom:15px}
 .insurance-client-card .profile-car {display:flex;align-items:center;gap:11px;padding:12px;
- background:var(--secondary-background-color,#f3f6fb);border:1px solid rgba(100,116,139,.10);border-radius:12px}
-.insurance-client-card .profile-car svg {width:44px;height:34px;flex-shrink:0;color:#3b75b5}
-.insurance-client-card .profile-vehicle {font-size:16px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+ background:#f4f7fa;border:1px solid #e8edf3;border-radius:9px}
+.insurance-client-card .profile-car svg {width:38px;height:30px;flex-shrink:0;color:#56768d}
+.insurance-client-card .profile-vehicle {font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
 .insurance-client-card .profile-label {font-size:12px;opacity:.65;margin-bottom:3px}
-.insurance-client-card .profile-value {font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.insurance-client-card .profile-value {font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
 .insurance-client-card .profile-grid {display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin:15px 0}
 .insurance-client-card .profile-policy {border-top:1px solid rgba(100,116,139,.18);padding-top:13px;margin-top:4px}
-.insurance-client-card .profile-policy-head {display:flex;justify-content:space-between;align-items:center;gap:6px}
-.insurance-client-card .profile-policy-number {font-size:14px;font-weight:650}
-.insurance-client-card .profile-telemetry {font-size:11px;border-radius:5px;padding:3px 6px;
+.insurance-client-card .profile-policy-head {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.insurance-client-card .profile-policy-number {font-size:12px;font-weight:650}
+.insurance-client-card .profile-telemetry {font-size:9px;border-radius:5px;padding:3px 6px;
  background:rgba(22,163,74,.10);color:#16803c;white-space:nowrap}
 .insurance-client-card .profile-telemetry.off {background:rgba(148,163,184,.15);color:inherit;opacity:.7}
 .insurance-client-card .profile-period {font-size:12px;opacity:.65;margin-top:5px}
 .insurance-client-card .profile-grid:last-child {margin-bottom:0}
-@media(prefers-color-scheme:dark) {
- .insurance-client-card .profile-product {color:#8fb6ff}
- .insurance-client-card .profile-telemetry {color:#79dba0}
-}
 </style>
 """
 

@@ -3,6 +3,8 @@
 import pandas as pd
 import streamlit as st
 
+from presentation import style_map
+
 try:
     import folium
     from folium.plugins import MarkerCluster
@@ -58,6 +60,7 @@ def render_portfolio_map(data, scores):
         return
     center = [sum(point[0] for point in locations) / len(locations), sum(point[1] for point in locations) / len(locations)]
     map_view = folium.Map(location=center, zoom_start=11, control_scale=True)
+    style_map(map_view)
     cluster = MarkerCluster(name="Поездки").add_to(map_view)
     for row in shown.itertuples(index=False):
         points = points_by_trip.get(row.trip_id)
